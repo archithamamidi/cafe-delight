@@ -1,0 +1,254 @@
+/* Main Home Page */
+.home-page {
+  min-height: 100vh;
+  background-color: #fffaf4;
+  font-family: Arial, sans-serif;
+}
+
+/* Hero Section */
+.home-hero {
+  min-height: 430px;
+  background:
+    linear-gradient(
+      rgba(0, 0, 0, 0.55),
+      rgba(0, 0, 0, 0.55)
+    ),
+    url("https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1600");
+
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 40px 20px;
+}
+
+.home-hero-content {
+  max-width: 750px;
+  color: white;
+}
+
+.home-welcome {
+  font-size: 16px;
+  letter-spacing: 5px;
+  font-weight: bold;
+  margin-bottom: 12px;
+}
+
+.home-hero h1 {
+  font-size: 55px;
+  margin: 10px 0;
+  color: #ffffff;
+}
+
+.home-hero h2 {
+  font-size: 27px;
+  color: #ffe0b2;
+  margin: 12px 0;
+}
+
+.home-hero-description {
+  font-size: 17px;
+  line-height: 1.7;
+  margin: 20px auto 30px;
+  max-width: 600px;
+}
+
+/* Hero Button */
+.home-order-button {
+  display: inline-block;
+  background-color: #a05272;
+  color: white;
+  text-decoration: none;
+  padding: 13px 28px;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+.home-order-button:hover {
+  background-color: #803c59;
+  transform: translateY(-3px);
+}
+
+/* Categories Section */
+.home-categories {
+  padding: 45px 35px;
+  text-align: center;
+}
+
+.home-categories > h1 {
+  color: #a05272;
+  font-size: 34px;
+  margin-bottom: 10px;
+}
+
+.home-subtitle {
+  color: #666;
+  font-size: 16px;
+  margin-bottom: 35px;
+}
+
+/* Category Grid */
+.home-category-container {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+  max-width: 1200px;
+  margin: auto;
+}
+
+/* Category Card */
+.home-category-card {
+  background: white;
+  padding: 18px;
+  border-radius: 15px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease;
+}
+
+.home-category-card:hover {
+  transform: translateY(-5px);
+}
+
+/* Category Images */
+.home-category-image-container {
+  width: 100%;
+  height: 220px;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #f5e8ed;
+  position: relative;
+}
+
+.home-category-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.home-category-image-container.home-image-error::after {
+  content: "🍽️";
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 65px;
+}
+
+/* Category Titles */
+.home-category-card h2 {
+  color: #333;
+  font-size: 22px;
+  margin: 18px 0 10px;
+}
+
+.home-category-card p {
+  color: #666;
+  font-size: 14px;
+  line-height: 1.6;
+  min-height: 45px;
+}
+
+/* Category Buttons */
+.home-category-button {
+  display: inline-block;
+  background-color: #a05272;
+  color: white;
+  text-decoration: none;
+  padding: 11px 20px;
+  border-radius: 7px;
+  font-size: 14px;
+  font-weight: bold;
+  margin-top: 12px;
+  transition: 0.3s;
+}
+
+.home-category-button:hover {
+  background-color: #803c59;
+}
+
+/* About Section */
+.home-about {
+  background-color: #f7eee6;
+  padding: 40px 25px;
+  text-align: center;
+}
+
+.home-about h2 {
+  color: #a05272;
+  font-size: 28px;
+  margin-bottom: 15px;
+}
+
+.home-about p {
+  max-width: 850px;
+  margin: auto;
+  color: #555;
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+/* Footer */
+.home-footer {
+  background-color: #3b2926;
+  color: white;
+  text-align: center;
+  padding: 25px 15px;
+}
+
+.home-footer h2 {
+  color: #f5c6a5;
+  font-size: 25px;
+  margin-bottom: 8px;
+}
+
+.home-footer p {
+  font-size: 14px;
+  margin: 8px 0;
+}
+
+/* Tablet */
+@media (max-width: 768px) {
+  .home-category-container {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .home-hero h1 {
+    font-size: 42px;
+  }
+
+  .home-categories {
+    padding: 35px 20px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 500px) {
+  .home-category-container {
+    grid-template-columns: 1fr;
+  }
+
+  .home-hero {
+    min-height: 380px;
+  }
+
+  .home-hero h1 {
+    font-size: 36px;
+  }
+
+  .home-hero h2 {
+    font-size: 22px;
+  }
+
+  .home-hero-description {
+    font-size: 15px;
+  }
+
+  .home-categories > h1 {
+    font-size: 28px;
+  }
+}

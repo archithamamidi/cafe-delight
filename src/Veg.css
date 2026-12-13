@@ -1,0 +1,191 @@
+/* Main Veg Page */
+.veg-page {
+  min-height: 100vh;
+  padding: 35px;
+  background-color: #fffaf4;
+  text-align: center;
+}
+
+/* Page Heading */
+.veg-page h1 {
+  color: #27823b;
+  font-size: 36px;
+  margin-bottom: 10px;
+}
+
+.veg-subtitle {
+  color: #666;
+  font-size: 17px;
+  margin-bottom: 35px;
+}
+
+/* Food Items Grid */
+.veg-food-container {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+  max-width: 1200px;
+  margin: auto;
+}
+
+/* Food Card */
+.veg-food-card {
+  background: white;
+  padding: 18px;
+  border-radius: 15px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease;
+}
+
+.veg-food-card:hover {
+  transform: translateY(-5px);
+}
+
+/* Image Container */
+.veg-image-container {
+  width: 100%;
+  height: 220px;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #f1f5ed;
+  position: relative;
+}
+
+.veg-food-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Image Fallback */
+.veg-image-container.image-error::after {
+  content: "🥗";
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 65px;
+}
+
+/* Food Name */
+.veg-food-card h2 {
+  color: #333;
+  font-size: 21px;
+  margin: 15px 0 8px;
+}
+
+/* Food Description */
+.veg-description {
+  color: #666;
+  font-size: 14px;
+  min-height: 40px;
+}
+
+/* Food Price */
+.veg-food-card h3 {
+  color: #27823b;
+  margin: 12px 0;
+  font-size: 20px;
+}
+
+/* Add to Cart Button */
+.veg-add-button {
+  background-color: #27823b;
+  color: white;
+  border: none;
+  padding: 11px 25px;
+  border-radius: 7px;
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: bold;
+  transition: background 0.3s ease;
+}
+
+.veg-add-button:hover {
+  background-color: #1d642d;
+}
+
+/* Quantity Controls */
+.veg-quantity-control {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+}
+
+.veg-quantity-control button {
+  background-color: #27823b;
+  color: white;
+  border: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 6px;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.veg-quantity-control button:hover {
+  background-color: #1d642d;
+}
+
+.veg-quantity-control span {
+  font-size: 18px;
+  font-weight: bold;
+}
+
+/* Right-Side Success Popup */
+.success-message {
+  position: fixed;
+  top: 100px;
+  right: 25px;
+  z-index: 9999;
+  background: #ffffff;
+  color: #27823b;
+  padding: 16px 25px;
+  min-width: 250px;
+  border-radius: 10px;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+  font-size: 15px;
+  font-weight: bold;
+  text-align: left;
+  animation: slideInRight 0.4s ease;
+}
+
+/* Popup Animation */
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(100%);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Tablet View */
+@media (max-width: 768px) {
+  .veg-food-container {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .veg-page {
+    padding: 20px;
+  }
+}
+
+/* Mobile View */
+@media (max-width: 500px) {
+  .veg-food-container {
+    grid-template-columns: 1fr;
+  }
+
+  .success-message {
+    right: 12px;
+    left: 12px;
+    min-width: auto;
+    top: 85px;
+  }
+}
