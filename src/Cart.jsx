@@ -1,7 +1,11 @@
+
 import React from "react";
 import { useSelector, useDispatch } from "react-redux";
-import { addToCart, removeFromCart } from "./CartSlice";
+import { addToCart, clearCart, removeFromCart } from "./CartSlice";
 import "./Cart.css";
+import "react-toastify/dist/ReactToastify.css";
+import { ToastContainer, toast } from "react-toastify";
+import QRCode from "react-qr-code";
 
 function Cart() {
   const dispatch = useDispatch();
@@ -20,12 +24,27 @@ function Cart() {
     0
   );
 
+  // Clear Cart Function
+  const handleClearCart = () => {
+    dispatch(clearCart());
+    toast.success("Cart Cleared Successfully!");
+  };
+
   return (
     <div className="cart-page">
+
+      <ToastContainer position="top-right" autoClose={3000} />
 
       <h1>🛒 Your Shopping Cart</h1>
 
       <h3>Total Items: {totalItems}</h3>
+
+      {/* Clear Cart Button */}
+      {cartItems.length > 0 && (
+        <button onClick={handleClearCart}>
+          Clear Cart
+        </button>
+      )}
 
       {cartItems.length === 0 ? (
 
@@ -37,6 +56,7 @@ function Cart() {
       ) : (
 
         <>
+
           <div className="cart-container">
 
             {cartItems.map((item) => (
@@ -71,6 +91,17 @@ function Cart() {
                       +
                     </button>
 
+                    <button
+                      onClick={() => {
+                        dispatch(removeFromCart(item));
+                        toast.error(
+                          `Product ${item.name} removed from cart successfully!`
+                        );
+                      }}
+                    >
+                      Remove
+                    </button>
+
                   </div>
 
                   <h3>
@@ -92,6 +123,10 @@ function Cart() {
             <p>Total Items: {totalItems}</p>
 
             <h2>Total Amount: ₹{totalPrice}</h2>
+            <h4>Scan UPI QR to Pay ₹{totalPrice.toFixed(2)}</h4>
+		<QRCode value={`upi://pay?pa=8309940761@axi&pn=arni&am=${totalPrice.toFixed(2)}&cu=INR`} />
+		<p>UPI ID: arni@upi</p>
+
 
             <button className="checkout-btn">
               Proceed to Checkout

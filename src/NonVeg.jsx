@@ -2,6 +2,9 @@ import React, { useState } from "react";
 import "./NonVeg.css";
 import { useDispatch, useSelector } from "react-redux";
 import { addToCart, removeFromCart } from "./CartSlice";
+import 'react-toastify/dist/ReactToastify.css';
+import { toast, ToastContainer } from "react-toastify";
+
 
 function Nonveg() {
   const dispatch = useDispatch();
@@ -64,12 +67,6 @@ function Nonveg() {
 
   const handleAdd = (item) => {
     dispatch(addToCart(item));
-
-    setMessage(`✓ ${item.name} added to cart!`);
-
-    setTimeout(() => {
-      setMessage("");
-    }, 2500);
   };
 
   const handleRemove = (item) => {
@@ -78,6 +75,7 @@ function Nonveg() {
 
   return (
     <div className="nonveg-page">
+      <ToastContainer position="top-right" autoClose={2000} />
       <h1>Non-Vegetarian Menu</h1>
 
       <p className="nonveg-subtitle">
@@ -136,7 +134,7 @@ function Nonveg() {
               ) : (
                 <button
                   className="nonveg-add-button"
-                  onClick={() => handleAdd(item)}
+                  onClick={() => {handleAdd(item); toast.success(`Product ${item.name} added to cart successfully!`);}}
                 >
                   Add to Cart
                 </button>

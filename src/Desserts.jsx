@@ -2,6 +2,9 @@ import React, { useState } from "react";
 import "./Desserts.css";
 import { useDispatch, useSelector } from "react-redux";
 import { addToCart, removeFromCart } from "./CartSlice";
+import 'react-toastify/dist/ReactToastify.css';
+import { toast, ToastContainer } from "react-toastify";
+
 
 function Desserts() {
   const dispatch = useDispatch();
@@ -64,12 +67,6 @@ function Desserts() {
 
   const handleAdd = (item) => {
     dispatch(addToCart(item));
-
-    setMessage(`✓ ${item.name} added to cart!`);
-
-    setTimeout(() => {
-      setMessage("");
-    }, 2500);
   };
 
   const handleRemove = (item) => {
@@ -78,6 +75,7 @@ function Desserts() {
 
   return (
     <div className="desserts-page">
+      <ToastContainer position="top-right" autoClose={2000} />
       <h1>Desserts</h1>
 
       <p className="desserts-subtitle">
@@ -136,7 +134,7 @@ function Desserts() {
               ) : (
                 <button
                   className="desserts-add-button"
-                  onClick={() => handleAdd(item)}
+                  onClick={() => {handleAdd(item); toast.success(`Product ${item.name} added to cart successfully!`);}}
                 >
                   Add to Cart
                 </button>
