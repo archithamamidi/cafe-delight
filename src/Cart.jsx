@@ -1,11 +1,11 @@
-
-import React from "react";
+import React, { useState } from "react";
 import { useSelector, useDispatch } from "react-redux";
 import { addToCart, clearCart, removeFromCart } from "./CartSlice";
 import "./Cart.css";
 import "react-toastify/dist/ReactToastify.css";
 import { ToastContainer, toast } from "react-toastify";
 import QRCode from "react-qr-code";
+import emailjs from "@emailjs/browser";
 
 function Cart() {
   const dispatch = useDispatch();
@@ -23,12 +23,44 @@ function Cart() {
     (total, item) => total + item.price * item.quantity,
     0
   );
+   const tax = totalPrice * 0.14; // 14% tax
+const platformFee = totalPrice * 0.3;
 
   // Clear Cart Function
   const handleClearCart = () => {
     dispatch(clearCart());
     toast.success("Cart Cleared Successfully!");
   };
+
+const [customerEmail, setCustomerEmail] = useState("");
+const templateParams = {
+    order_id: "ORDER123",
+    orders: cartItems.map((item) => ({
+      name: item.name,
+      price: (item.price * item.quantity).toFixed(2),
+      units: item.quantity,
+    })),
+    cost: {
+      shipping: platformFee,
+      tax: tax,
+      total: totalPrice.toFixed(2),
+    },
+    email: customerEmail,
+  };
+
+  
+ let handleCheckout = () => {
+    emailjs
+      .send(
+        "service_8emrg2s",
+        "template_vqmw3tc",
+        templateParams,
+        "iXsNdNSUCJmOo1ufp",
+      )
+      .then(() => {alert("✅ Email sent successfully");})
+     .catch((error) => {alert("❌ Email sending failed:", error);});
+  };
+  
 
   return (
     <div className="cart-page">
@@ -124,13 +156,23 @@ function Cart() {
 
             <h2>Total Amount: ₹{totalPrice}</h2>
             <h4>Scan UPI QR to Pay ₹{totalPrice.toFixed(2)}</h4>
-		<QRCode value={`upi://pay?pa=8309940761@axi&pn=arni&am=${totalPrice.toFixed(2)}&cu=INR`} />
-		<p>UPI ID: arni@upi</p>
+		<QRCode value={`upi://pay?pa=6303234060-2@ybl&pn=simi&am=${totalPrice.toFixed(2)}&cu=INR`} />
+		<p>UPI ID: Hashitha@upi</p>
+
+    <div>
+        <label> 📧 Enter your Gmail to receive order confirmation </label>
+        <input
+          type="email"
+          value={customerEmail}
+          onChange={(e) => setCustomerEmail(e.target.value)}
+          placeholder="you@example.com"
+        />
+      </div>
+
+      <button onClick={handleCheckout}>✅ Checkout & Send Email</button>
 
 
-            <button className="checkout-btn">
-              Proceed to Checkout
-            </button>
+            
 
           </div>
 
