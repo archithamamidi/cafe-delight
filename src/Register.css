@@ -1,0 +1,97 @@
+.register-container {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 30px 15px;
+  background: linear-gradient(135deg, #fff1df, #f5d2ad, #e8b98e);
+  font-family: Arial, sans-serif;
+}
+
+.register-box {
+  width: 100%;
+  max-width: 430px;
+  padding: 40px 35px;
+  background: #fffdf9;
+  border-radius: 20px;
+  text-align: center;
+  box-shadow: 0 12px 35px rgba(84, 44, 22, 0.2);
+  border: 1px solid #f0dfcc;
+}
+
+.register-box h1 {
+  color: #713d20;
+  font-size: 30px;
+  margin-bottom: 12px;
+  font-weight: bold;
+}
+
+.register-box h2 {
+  color: #542c16;
+  font-size: 25px;
+  margin-bottom: 8px;
+}
+
+.register-subtitle {
+  color: #96735c;
+  font-size: 14px;
+  margin-bottom: 28px;
+}
+
+.register-box input {
+  width: 100%;
+  padding: 14px 16px;
+  margin: 9px 0;
+  border: 1px solid #e2c9b2;
+  border-radius: 10px;
+  outline: none;
+  background: #fffaf4;
+  font-size: 15px;
+  color: #542c16;
+  box-sizing: border-box;
+  transition: 0.3s ease;
+}
+
+.register-box input:focus {
+  border-color: #9b5c32;
+  box-shadow: 0 0 8px rgba(155, 92, 50, 0.2);
+  background: white;
+}
+
+.register-box input::placeholder {
+  color: #a58a76;
+}
+
+.register-box button {
+  width: 100%;
+  padding: 14px;
+  margin-top: 18px;
+  border: none;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #79421f, #b36b37);
+  color: white;
+  font-size: 17px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.register-box button:hover {
+  background: linear-gradient(135deg, #542c16, #8c4d27);
+  transform: translateY(-3px);
+  box-shadow: 0 7px 15px rgba(84, 44, 22, 0.25);
+}
+
+.register-box button:active {
+  transform: scale(0.98);
+}
+
+@media (max-width: 480px) {
+  .register-box {
+    padding: 30px 22px;
+  }
+
+  .register-box h1 {
+    font-size: 26px;
+  }
+}
