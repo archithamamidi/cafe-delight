@@ -1,36 +1,54 @@
+
 import React from "react";
 import { useForm } from "react-hook-form";
 import { useNavigate } from "react-router-dom";
 import "./Login.css";
 
-function Login() {
-  let { register, handleSubmit, reset } = useForm();
+function Login({ onLogin }) {
+
+  let { register, handleSubmit } = useForm();
 
   let navigate = useNavigate();
 
   let loginLogics = (loginData) => {
-    const registeredUsers = JSON.parse(localStorage.getItem("users")) || [];
 
-    // Check the login data present in registered users or not
+    const registeredUsers =
+      JSON.parse(localStorage.getItem("users")) || [];
+
     const validUser = registeredUsers.find(
       (user) =>
-        user.email === loginData.email && user.password === loginData.password,
+        user.email === loginData.email &&
+        user.password === loginData.password
     );
 
     if (validUser) {
-      localStorage.setItem("loggedInUser", JSON.stringify(validUser));
+
+      localStorage.setItem(
+        "loggedInUser",
+        JSON.stringify(validUser)
+      );
+
+      // Update login status in App.jsx
+      onLogin(validUser);
+
+      // Navigate to Veg page
       navigate("/veg");
+
     } else {
-      alert("login Faillllll Please wake up check code");
+
+      alert("Login Failed! Please check your email and password.");
+
     }
   };
 
   return (
     <>
       <div className="login-container">
+
         <div className="login-box">
 
           <h1>☕ Cafe Delight</h1>
+
           <h2>Welcome Back!</h2>
 
           <p className="login-subtitle">
@@ -38,6 +56,7 @@ function Login() {
           </p>
 
           <form onSubmit={handleSubmit(loginLogics)}>
+
             <input
               type="email"
               placeholder="Enter Email Address"
@@ -50,7 +69,10 @@ function Login() {
               {...register("password", { required: true })}
             />
 
-            <button type="submit">Login</button>
+            <button type="submit">
+              Login
+            </button>
+
           </form>
 
           <p className="login-footer">
@@ -58,6 +80,7 @@ function Login() {
           </p>
 
         </div>
+
       </div>
     </>
   );

@@ -97,7 +97,14 @@ function AppContent() {
         <Route path="/desserts" element={<Desserts />} />
         <Route path="/cart" element={<Cart />} />
         <Route path="/register" element={<Register />} />
-        <Route path="/login" element={<Login />} />
+        <Route
+  path="/login"
+  element={
+    <Login
+      onLogin={(loggedInUser) => setUser(loggedInUser)}
+    />
+  }
+/>
 
       </Routes>
 
