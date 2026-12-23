@@ -12,13 +12,15 @@
   "dependencies": {
     "@emailjs/browser": "^5.0.3",
     "@reduxjs/toolkit": "^2.16.0",
+    "canvas-confetti": "^1.9.4",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "react-hook-form": "^7.94.0",
     "react-qr-code": "^2.2.0",
     "react-redux": "^9.3.1",
     "react-router-dom": "^7.18.7",
-    "react-toastify": "^11.2.0"
+    "react-toastify": "^11.2.0",
+    "sweetalert2": "^11.26.28"
   },
   "devDependencies": {
     "@types/react": "^19.3.0",
