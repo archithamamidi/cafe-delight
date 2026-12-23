@@ -20,9 +20,6 @@ function Login() {
     if (validUser) {
       localStorage.setItem("loggedInUser", JSON.stringify(validUser));
       navigate("/veg");
-
-      // Refresh page
-      window.location.reload();
     } else {
       alert("login Faillllll Please wake up check code");
     }
