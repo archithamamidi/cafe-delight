@@ -53,29 +53,59 @@ const templateParams = {
  let handleCheckout = () => {
   emailjs
     .send(
-      "service_8emrg2s",
-      "template_vqmw3tc",
+      "service_5bgaqeb",
+      "template_224c1qk",
       templateParams,
-      "iXsNdNSUCJmOo1ufp"
+      "USqWAuKTx0Nbrwq2T"
     )
     .then((response) => {
       console.log("Email sent successfully:", response);
 
-      // Confetti effect
-      confetti({
-        particleCount: 150,
-        spread: 100,
-        origin: { y: 0.6 },
-      });
+      // Balloon animation
+      const colors = [
+        "#ff4d6d",
+        "#ffd166",
+        "#06d6a0",
+        "#4cc9f0",
+        "#c77dff",
+        "#ff85a1",
+      ];
+
+      const balloons = [];
+
+      for (let i = 0; i < 25; i++) {
+        const balloon = document.createElement("div");
+
+        balloon.innerHTML = "🎈";
+        balloon.style.position = "fixed";
+        balloon.style.left = Math.random() * 100 + "vw";
+        balloon.style.bottom = "-60px";
+        balloon.style.fontSize = "35px";
+        balloon.style.zIndex = "99999";
+        balloon.style.pointerEvents = "none";
+        balloon.style.transition = `transform ${3 + Math.random() * 2}s linear, opacity 1s`;
+        
+        document.body.appendChild(balloon);
+        balloons.push(balloon);
+
+        setTimeout(() => {
+          balloon.style.transform = `translateY(-110vh) rotate(${Math.random() * 360}deg)`;
+          balloon.style.opacity = "0";
+        }, 100);
+      }
+
+      setTimeout(() => {
+        balloons.forEach((balloon) => balloon.remove());
+      }, 6000);
 
       // SweetAlert
       Swal.fire({
         icon: "success",
-        title: "🎉 Order Placed!",
+        title: "🎈 Order Placed! 🎈",
         text: "Your order has been placed successfully!",
         showConfirmButton: true,
         timer: 5000,
-  timerProgressBar: true,
+        timerProgressBar: true,
         confirmButtonText: "Track Order",
         confirmButtonColor: "#2563eb",
         showCancelButton: true,
