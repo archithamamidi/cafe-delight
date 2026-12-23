@@ -1,6 +1,7 @@
 import React from "react";
 import { useForm } from "react-hook-form";
 import { useNavigate } from "react-router-dom";
+import "./Login.css";
 
 function Login() {
   let { register, handleSubmit, reset } = useForm();
@@ -26,28 +27,43 @@ function Login() {
       alert("login Faillllll Please wake up check code");
     }
   };
+
   return (
     <>
-      <form onSubmit={handleSubmit(loginLogics)}>
-        <input
-          type="email"
-          placeholder="Email"
-          {...register("email", { required: true })}
-        />
+      <div className="login-container">
+        <div className="login-box">
 
-        <input
-          type="password"
-          placeholder="Password"
-          {...register("password", { required: true })}
-        />
+          <h1>☕ Cafe Delight</h1>
+          <h2>Welcome Back!</h2>
 
-        <button type="submit">Login</button>
-      </form>
+          <p className="login-subtitle">
+            Login to enjoy your favourite food
+          </p>
+
+          <form onSubmit={handleSubmit(loginLogics)}>
+            <input
+              type="email"
+              placeholder="Enter Email Address"
+              {...register("email", { required: true })}
+            />
+
+            <input
+              type="password"
+              placeholder="Enter Password"
+              {...register("password", { required: true })}
+            />
+
+            <button type="submit">Login</button>
+          </form>
+
+          <p className="login-footer">
+            Delicious moments are waiting for you!
+          </p>
+
+        </div>
+      </div>
     </>
   );
 }
 
 export default Login;
-
-
-
